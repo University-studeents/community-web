@@ -1,65 +1,180 @@
 
-body {
-    background-color: lavender;
-    color: darkgreen;
+
+/* Heading design */
+
+.heading {
     font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-size: 38px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    /* Background colour */
+    background: linear-gradient(
+        120deg, #194c3b, #43896b
+    );
+
+    
+
+    /* Box design */
+    padding: 30px 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+
+    /* Shadow */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+    /* Animation settings */
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1.5s ease-out;
 }
 
-h1 {
-    color: darkgreen;
-    font-size: 36px;
-    text-align: right align;
-    font-weight: bold;
-    padding:20px;
-    margin:18px;
+/* Shining effect */
+
+.heading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: shine 5s infinite;
 }
+
+/* Shining animation */
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    70%, 100% {
+        left: 150%;
+    }
+}
+
+/* Text entrance animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 768px) {
+    .heading {
+        font-size: 30px;
+        padding: 25px 15px;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .heading {
+        font-size: 22px;
+        padding: 20px 10px;
+        border-radius: 10px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .heading,
+    .heading::after {
+        animation: none;
+    }
+}
+
 .hero {
-    background-color: white;
+    background-color: rgb(246, 237, 237);
     margin: 20px;
     padding: 30px;
     border: 2px solid green;
     border-radius: 10px;
 }
 
-/* Header design */
+/* Heading and navigation bar */
 
-header {
-    background-color: #234d35;
-    padding: 20px;
-}
-
-/* Logo design */
-
-.logo h1 {
-    color: white;
-    margin: 0;
-    font-size: 28px;
-}
-
-/* Navigation layout */
-
-nav ul {
-    list-style: none;
+.navbar {
     display: flex;
-    justify-content: center;
-    gap: 30px;
-    padding: 0;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #21634e;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Website heading */
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+    margin: 0;
 }
 
 /* Navigation links */
 
-nav a {
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
     color: white;
     text-decoration: none;
-    font-size: 18px;
     font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
 /* Hover effect */
 
-nav a:hover {
-    color: lightgreen;
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    background-color: white;
+    color: #21634e;
 }
 
+/* Responsive design */
 
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 10px;
+    }
+}
