@@ -1,0 +1,65 @@
+
+body {
+    background-color: lavender;
+    color: darkgreen;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+h1 {
+    color: darkgreen;
+    font-size: 36px;
+    text-align: right align;
+    font-weight: bold;
+    padding:20px;
+    margin:18px;
+}
+.hero {
+    background-color: white;
+    margin: 20px;
+    padding: 30px;
+    border: 2px solid green;
+    border-radius: 10px;
+}
+
+/* Header design */
+
+header {
+    background-color: #234d35;
+    padding: 20px;
+}
+
+/* Logo design */
+
+.logo h1 {
+    color: white;
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Navigation layout */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+}
+
+/* Navigation links */
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Hover effect */
+
+nav a:hover {
+    color: lightgreen;
+}
+
+
