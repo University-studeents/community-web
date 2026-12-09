@@ -30,20 +30,15 @@
         <div class="navbar">
 
             <a class="brand" href="#home">
-
                 <span class="logo" aria-hidden="true">+</span>
-
                 <span>WELLBEING<br>HUB</span>
-
             </a>
 
             <button class="menu secondary"
                     id="menu-button"
                     aria-expanded="false"
                     aria-controls="navigation">
-
                 Menu ☰
-
             </button>
 
             <nav id="navigation" aria-label="Main navigation">
@@ -91,7 +86,6 @@
                 </a>
 
             </div>
-
 
             <!-- Community illustration -->
 
@@ -256,7 +250,6 @@
 
                 </article>
 
-
                 <article class="panel">
 
                     <h3>Not sure where to start?</h3>
@@ -294,7 +287,6 @@
                 to improve your wellbeing.
             </p>
 
-
             <!-- Search box -->
 
             <div class="panel">
@@ -325,7 +317,6 @@
 
             <br>
 
-
             <!-- Service cards -->
 
             <div class="grid three" id="service-list">
@@ -345,7 +336,6 @@
 
                 </article>
 
-
                 <article class="panel service">
 
                     <h3>Family support</h3>
@@ -360,7 +350,6 @@
                     </a>
 
                 </article>
-
 
                 <article class="panel service">
 
@@ -405,12 +394,9 @@
             </p>
 
             <p class="muted">
-
                 All event times and locations
                 are demonstration examples.
-
             </p>
-
 
             <!-- Filter events -->
 
@@ -424,7 +410,6 @@
             </label>
 
             <p id="event-count" role="status"></p>
-
 
             <div class="grid" id="event-list">
 
@@ -456,7 +441,6 @@
 
                 </article>
 
-
                 <!-- Event 2 -->
 
                 <article class="panel event"
@@ -484,7 +468,6 @@
                     </a>
 
                 </article>
-
 
                 <!-- Event 3 -->
 
@@ -514,7 +497,6 @@
 
                 </article>
 
-
                 <!-- Event 4 -->
 
                 <article class="panel event"
@@ -536,14 +518,178 @@
                     <p>Activity room</p>
 
                     <p>
-
                         <strong>
                             Registration unavailable
                         </strong>
-
                     </p>
 
                 </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             7. BOOKING SECTION
+        ========================== -->
+
+        <section id="booking">
+
+            <p class="eyebrow">Join us</p>
+
+            <h2>Event booking</h2>
+
+            <div class="panel form-panel"
+                 id="booking-panel">
+
+                <h3>Register for an event</h3>
+
+                <form id="booking-form">
+
+                    <!-- Select event -->
+
+                    <label for="event">
+                        Select event (required)
+                    </label>
+
+                    <select id="event"
+                            required
+                            aria-describedby="event-error">
+
+                        <option value="">
+                            Choose an event
+                        </option>
+
+                        <option value="walk"
+                                data-details="Saturday, 10 AM — Community park">
+
+                            Community walk
+
+                        </option>
+
+                        <option value="workshop"
+                                data-details="Tuesday, 2 PM — Community centre">
+
+                            Wellbeing workshop
+
+                        </option>
+
+                        <option value="social"
+                                data-details="Thursday, 4 PM — Community centre">
+
+                            Community meet-up
+
+                        </option>
+
+                        <option value="movement" disabled>
+
+                            Gentle movement (fully booked)
+
+                        </option>
+
+                    </select>
+
+                    <p id="event-error"
+                       class="error"
+                       hidden>
+                    </p>
+
+                    <p id="event-details" role="status"></p>
+
+
+                    <!-- Name -->
+
+                    <label for="full-name">
+                        Full name (required)
+                    </label>
+
+                    <input type="text"
+                           id="full-name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           aria-describedby="name-error"
+                           required>
+
+                    <p id="name-error"
+                       class="error"
+                       hidden>
+                    </p>
+
+
+                    <!-- Email -->
+
+                    <label for="email">
+                        Email address (required)
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           aria-describedby="email-error"
+                           required>
+
+                    <p id="email-error"
+                       class="error"
+                       hidden>
+                    </p>
+
+                    <p class="muted">
+
+                        This is a demonstration form.
+                        Your information is not sent or stored.
+
+                    </p>
+
+
+                    <!-- Form buttons -->
+
+                    <div class="actions">
+
+                        <button type="submit">
+                            Confirm registration
+                        </button>
+
+                        <button type="reset"
+                                class="secondary">
+                            Reset
+                        </button>
+
+                        <a href="#events">
+                            Back to events
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- Registration confirmation -->
+
+            <div class="notice form-panel"
+                 id="confirmation"
+                 tabindex="-1"
+                 hidden>
+
+                <h3>Registration complete!</h3>
+
+                <p id="confirmed-event"></p>
+
+                <p>
+
+                    Your demonstration registration
+                    was successful.
+
+                    No real event place has been reserved.
+
+                </p>
+
+                <a class="button" href="#events">
+                    Back to events
+                </a>
 
             </div>
 
