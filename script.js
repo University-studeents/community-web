@@ -254,14 +254,14 @@ showDetails();
 // STEP 7: BOOKING FORM VALIDATION
 // =========================================
 
-// Select the booking input fields
+// Select booking input fields
 
 const fullName = document.querySelector('#full-name');
 
 const email = document.querySelector('#email');
 
 
-// Select the error message elements
+// Select error message elements
 
 const eventError = document.querySelector('#event-error');
 
@@ -275,7 +275,7 @@ const emailError = document.querySelector('#email-error');
 booking.noValidate = true;
 
 
-// Create a reusable error message function
+// Create a reusable error function
 
 function showError(field, errorElement, message) {
 
@@ -376,7 +376,7 @@ function validateBooking() {
     }
 
 
-    // Move focus to the first invalid field
+    // Focus on the first invalid field
 
     if (firstInvalid) {
 
@@ -384,29 +384,9 @@ function validateBooking() {
 
     }
 
-
-    // Return the validation result
-
     return isValid;
 
 }
-
-
-// Validate the form when submitted
-
-booking.addEventListener('submit', event => {
-
-    event.preventDefault();
-
-    if (!validateBooking()) {
-
-        return;
-
-    }
-
-    // Registration confirmation will be added in Step 8.
-
-});
 
 
 // Clear validation errors when the form is reset
@@ -420,3 +400,109 @@ booking.addEventListener('reset', () => {
     showError(email, emailError, '');
 
 });
+
+
+// =========================================
+// STEP 8: REGISTRATION CONFIRMATION
+// =========================================
+
+// Select confirmation elements
+
+const bookingPanel = document.querySelector('#booking-panel');
+
+const confirmation = document.querySelector('#confirmation');
+
+const confirmedEvent = document.querySelector('#confirmed-event');
+
+
+// Create registration confirmation function
+
+function confirmBooking() {
+
+    // Get the selected event
+
+    const selectedOption = eventSelect.selectedOptions[0];
+
+
+    // Get the event name and details
+
+    const eventName = selectedOption.textContent.trim();
+
+    const details = selectedOption.dataset.details || '';
+
+
+    // Display the selected event information
+
+    confirmedEvent.textContent =
+        `${eventName} — ${details}`;
+
+
+    // Clear personal information from the form
+
+    booking.reset();
+
+
+    // Hide the booking form
+
+    bookingPanel.hidden = true;
+
+
+    // Show the confirmation message
+
+    confirmation.hidden = false;
+
+
+    // Move keyboard focus to the confirmation
+
+    confirmation.focus();
+
+}
+
+
+// Handle booking form submission
+
+booking.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+
+    // Stop if validation fails
+
+    if (!validateBooking()) {
+
+        return;
+
+    }
+
+
+    // Display registration confirmation
+
+    confirmBooking();
+
+});
+
+
+// Allow users to register for another event
+
+function openBooking() {
+
+    confirmation.hidden = true;
+
+    bookingPanel.hidden = false;
+
+}
+
+
+// Reopen the booking form when Register is clicked
+
+registerButtons.forEach(button => {
+
+    button.addEventListener('click', openBooking);
+
+});
+
+
+// Reopen the booking form from the navigation menu
+
+navigation.querySelector('a[href="#booking"]')
+    .addEventListener('click', openBooking);
