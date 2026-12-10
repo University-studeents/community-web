@@ -403,3 +403,81 @@ footer {
 footer a {
     margin-right: 15px;
 }
+
+
+/* =========================
+   RESPONSIVE TABLET LAYOUT
+========================== */
+
+@media (max-width: 800px) {
+
+    .menu {
+        display: inline-block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE LAYOUT
+========================== */
+
+@media (max-width: 560px) {
+
+    .grid, .grid.three {
+        grid-template-columns: 1fr;
+    }
+
+    .panel, .task {
+        padding: 16px;
+    }
+
+    main {
+        padding-top: 24px;
+    }
+
+    .hero {
+        margin-bottom: 72px;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION ACCESSIBILITY
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
