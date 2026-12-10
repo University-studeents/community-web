@@ -3,8 +3,6 @@
 // STEP 1: MOBILE NAVIGATION MENU
 // =========================================
 
-// Select HTML elements
-
 const menu = document.querySelector('#menu-button');
 
 const navigation = document.querySelector('#navigation');
@@ -61,14 +59,9 @@ navigation.querySelectorAll('a').forEach(link => {
 // STEP 2: LIVE SERVICE SEARCH
 // =========================================
 
-// Select the search input and service cards
-
 const search = document.querySelector('#service-search');
 
 const services = document.querySelectorAll('.service');
-
-
-// Select search feedback elements
 
 const serviceCount = document.querySelector('#service-count');
 
@@ -86,21 +79,13 @@ function filterServices() {
     let count = 0;
 
 
-    // Check every service card
-
     services.forEach(service => {
 
         const match = service.textContent
             .toLowerCase()
             .includes(query);
 
-
-        // Hide services that do not match
-
         service.hidden = !match;
-
-
-        // Count matching services
 
         if (match) {
 
@@ -111,12 +96,7 @@ function filterServices() {
     });
 
 
-    // Display the number of matching services
-
     serviceCount.textContent = `${count} service(s) found`;
-
-
-    // Display a message when no services match
 
     noServices.hidden = count !== 0;
 
@@ -132,8 +112,6 @@ search.addEventListener('input', filterServices);
 // STEP 3: RESET SEARCH AND RESULTS COUNTER
 // =========================================
 
-// Reset the search box
-
 clearSearch.addEventListener('click', () => {
 
     search.value = '';
@@ -144,9 +122,6 @@ clearSearch.addEventListener('click', () => {
 
 });
 
-
-// Display all matching services on page load
-
 filterServices();
 
 
@@ -154,28 +129,16 @@ filterServices();
 // STEP 4: TASK-FIRST DASHBOARD INTERACTIONS
 // =========================================
 
-// Select dashboard cards with data-search
-
 const tasks = document.querySelectorAll('.task[data-search]');
 
-
-// Add click functionality to each task card
 
 tasks.forEach(task => {
 
     task.addEventListener('click', () => {
 
-        // Get the search keyword from the task
-
         const keyword = task.dataset.search;
 
-
-        // Insert the keyword into the search box
-
         search.value = keyword;
-
-
-        // Display matching services
 
         filterServices();
 
@@ -188,17 +151,9 @@ tasks.forEach(task => {
 // STEP 5: EVENT AVAILABILITY FILTERING
 // =========================================
 
-// Select the event filter checkbox
-
 const availableOnly = document.querySelector('#available-only');
 
-
-// Select all event cards
-
 const events = document.querySelectorAll('.event');
-
-
-// Select the event counter
 
 const eventCount = document.querySelector('#event-count');
 
@@ -210,19 +165,11 @@ function filterEvents() {
     let count = 0;
 
 
-    // Check every event card
-
     events.forEach(event => {
 
         const isAvailable = event.dataset.available === 'true';
 
-
-        // Hide fully booked events when checked
-
         event.hidden = availableOnly.checked && !isAvailable;
-
-
-        // Count visible events
 
         if (!event.hidden) {
 
@@ -233,8 +180,6 @@ function filterEvents() {
     });
 
 
-    // Display the number of visible events
-
     eventCount.textContent = `${count} event(s) found`;
 
 }
@@ -244,7 +189,76 @@ function filterEvents() {
 
 availableOnly.addEventListener('change', filterEvents);
 
-
-// Display events when the page loads
-
 filterEvents();
+
+
+// =========================================
+// STEP 6: EVENT SELECTION AND BOOKING
+// =========================================
+
+// Select booking elements
+
+const booking = document.querySelector('#booking-form');
+
+const eventSelect = document.querySelector('#event');
+
+const eventDetails = document.querySelector('#event-details');
+
+const registerButtons = document.querySelectorAll('[data-event]');
+
+
+// Display the selected event details
+
+function showDetails() {
+
+    const selectedOption = eventSelect.selectedOptions[0];
+
+    eventDetails.textContent =
+        selectedOption.dataset.details || '';
+
+}
+
+
+// Select an event when Register is clicked
+
+registerButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const selectedEvent = button.dataset.event;
+
+        eventSelect.value = selectedEvent;
+
+        showDetails();
+
+    });
+
+});
+
+
+// Update details when the dropdown selection changes
+
+eventSelect.addEventListener('change', showDetails);
+
+
+// Clear event details when the form is reset
+
+booking.addEventListener('reset', () => {
+
+    setTimeout(showDetails, 0);
+
+});
+
+
+// Prevent actual submission during development
+
+booking.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+});
+
+
+// Display initial event details
+
+showDetails();
