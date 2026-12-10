@@ -406,8 +406,6 @@ booking.addEventListener('reset', () => {
 // STEP 8: REGISTRATION CONFIRMATION
 // =========================================
 
-// Select confirmation elements
-
 const bookingPanel = document.querySelector('#booking-panel');
 
 const confirmation = document.querySelector('#confirmation');
@@ -419,25 +417,20 @@ const confirmedEvent = document.querySelector('#confirmed-event');
 
 function confirmBooking() {
 
-    // Get the selected event
-
     const selectedOption = eventSelect.selectedOptions[0];
-
-
-    // Get the event name and details
 
     const eventName = selectedOption.textContent.trim();
 
     const details = selectedOption.dataset.details || '';
 
 
-    // Display the selected event information
+    // Display the event information
 
     confirmedEvent.textContent =
         `${eventName} — ${details}`;
 
 
-    // Clear personal information from the form
+    // Clear personal information
 
     booking.reset();
 
@@ -465,24 +458,18 @@ booking.addEventListener('submit', event => {
 
     event.preventDefault();
 
-
-    // Stop if validation fails
-
     if (!validateBooking()) {
 
         return;
 
     }
 
-
-    // Display registration confirmation
-
     confirmBooking();
 
 });
 
 
-// Allow users to register for another event
+// Allow another registration
 
 function openBooking() {
 
@@ -493,7 +480,7 @@ function openBooking() {
 }
 
 
-// Reopen the booking form when Register is clicked
+// Reopen the booking form from Register buttons
 
 registerButtons.forEach(button => {
 
@@ -502,7 +489,129 @@ registerButtons.forEach(button => {
 });
 
 
-// Reopen the booking form from the navigation menu
+// Reopen booking from navigation
 
 navigation.querySelector('a[href="#booking"]')
     .addEventListener('click', openBooking);
+
+
+// =========================================
+// STEP 9: CONTACT FORM FUNCTIONALITY
+// =========================================
+
+// Select contact form elements
+
+const contactForm = document.querySelector('#contact-form');
+
+const contactName = document.querySelector('#contact-name');
+
+const contactEmail = document.querySelector('#contact-email');
+
+const contactMessage = document.querySelector('#message');
+
+const contactStatus = document.querySelector('#contact-status');
+
+
+// Allow JavaScript to manage validation
+
+contactForm.noValidate = true;
+
+
+// Create contact validation function
+
+function validateContact() {
+
+    // Validate the name
+
+    contactName.setCustomValidity(
+        contactName.value.trim() === ''
+        ? 'Please enter your full name.'
+        : ''
+    );
+
+
+    // Validate the email address
+
+    contactEmail.setCustomValidity('');
+
+    if (!contactEmail.value.trim() ||
+        !contactEmail.validity.valid) {
+
+        contactEmail.setCustomValidity(
+            'Please enter a valid email address.'
+        );
+
+    }
+
+
+    // Validate the message
+
+    contactMessage.setCustomValidity(
+        contactMessage.value.trim() === ''
+        ? 'Please enter your message.'
+        : ''
+    );
+
+
+    // Display validation messages
+
+    return contactForm.reportValidity();
+
+}
+
+
+// Handle contact form submission
+
+contactForm.addEventListener('submit', event => {
+
+    // Prevent actual submission
+
+    event.preventDefault();
+
+
+    // Hide previous confirmation
+
+    contactStatus.hidden = true;
+
+
+    // Stop if validation fails
+
+    if (!validateContact()) {
+
+        return;
+
+    }
+
+
+    // Display a successful demonstration message
+
+    contactStatus.textContent =
+        'Thank you! Your demonstration message was completed successfully. No information has been sent or stored.';
+
+
+    // Clear the input fields
+
+    contactForm.reset();
+
+
+    // Show the confirmation message
+
+    contactStatus.hidden = false;
+
+});
+
+
+// Clear validation messages when users edit fields
+
+contactForm.querySelectorAll('input, textarea')
+    .forEach(field => {
+
+        field.addEventListener('input', () => {
+
+            field.setCustomValidity('');
+
+            contactStatus.hidden = true;
+
+        });
+
+    });
