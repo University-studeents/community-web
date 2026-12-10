@@ -389,3 +389,17 @@ input[type=checkbox] {
 .pill.full {
     background: #e8e5db;
 }
+
+
+/* =========================
+   FOOTER STYLING
+========================== */
+
+footer {
+    padding: 25px 16px 40px;
+    border-top: 2px solid;
+}
+
+footer a {
+    margin-right: 15px;
+}
