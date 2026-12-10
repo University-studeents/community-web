@@ -225,3 +225,34 @@ section {
     padding: 12px;
     line-height: 1.25;
 }
+
+
+/* =========================
+   BUTTONS AND HOVER EFFECTS
+========================== */
+
+.button, button {
+    display: inline-block;
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--lime);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 3px 3px var(--ink);
+}
+
+.button:hover, button:hover {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.button.secondary, button.secondary {
+    background: var(--white);
+    color: var(--ink);
+}
+
+.button.secondary:hover, button.secondary:hover {
+    background: var(--lime);
+}
