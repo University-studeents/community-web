@@ -299,3 +299,50 @@ section {
 .task:first-child, .task:hover {
     background: var(--lime);
 }
+
+
+/* =========================
+   FORMS AND INPUT FIELDS
+========================== */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 7px;
+}
+
+input:not([type=checkbox]), select, textarea {
+    width: 100%;
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 12px;
+    background: white;
+    color: var(--ink);
+}
+
+input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-panel {
+    max-width: 760px;
+}
+
+.form-panel .actions {
+    margin-top: 24px;
+}
