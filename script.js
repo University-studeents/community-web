@@ -148,3 +148,37 @@ clearSearch.addEventListener('click', () => {
 // Display all matching services on page load
 
 filterServices();
+
+
+// =========================================
+// STEP 4: TASK-FIRST DASHBOARD INTERACTIONS
+// =========================================
+
+// Select dashboard cards with data-search
+
+const tasks = document.querySelectorAll('.task[data-search]');
+
+
+// Add click functionality to each task card
+
+tasks.forEach(task => {
+
+    task.addEventListener('click', () => {
+
+        // Get the search keyword from the task
+
+        const keyword = task.dataset.search;
+
+
+        // Insert the keyword into the search box
+
+        search.value = keyword;
+
+
+        // Display matching services
+
+        filterServices();
+
+    });
+
+});
