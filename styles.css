@@ -179,3 +179,49 @@ section {
     font-weight: bold;
     margin-bottom: 20px;
 }
+
+
+/* =========================
+   HERO SECTION
+========================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 36px;
+    margin: 8px 0 68px;
+}
+
+.hero p {
+    max-width: 48ch;
+    font-size: 1.12rem;
+}
+
+.hero-art {
+    position: relative;
+    background: var(--lime);
+    border: 2px solid;
+    border-radius: 30px;
+    box-shadow: 7px 7px var(--ink);
+    padding: 16px;
+    min-width: 0;
+}
+
+.hero-art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.art-caption {
+    position: absolute;
+    bottom: -14px;
+    right: -8px;
+    background: var(--white);
+    border: 2px solid;
+    border-radius: 12px;
+    box-shadow: 5px 5px var(--ink);
+    padding: 12px;
+    line-height: 1.25;
+}
