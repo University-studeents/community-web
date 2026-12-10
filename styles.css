@@ -256,3 +256,27 @@ section {
 .button.secondary:hover, button.secondary:hover {
     background: var(--lime);
 }
+
+
+/* =========================
+   GRID LAYOUT AND CARDS
+========================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.panel, .task {
+    background: var(--white);
+    border: 2px solid;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 4px 4px var(--ink);
+    min-width: 0;
+}
