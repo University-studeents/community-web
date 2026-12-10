@@ -1,144 +1,134 @@
 
+// COMMUNITY WELLBEING HUB
+// Final JavaScript — Steps 1–10
+
+
 // =========================================
-// STEP 1: MOBILE NAVIGATION MENU
+// STEP 1: MOBILE NAVIGATION
 // =========================================
 
 const menu = document.querySelector('#menu-button');
-
 const navigation = document.querySelector('#navigation');
 
-
-// Close the mobile menu
-
 function closeMenu() {
-
     navigation.classList.remove('open');
-
     menu.setAttribute('aria-expanded', 'false');
-
 }
 
-
-// Open and close the mobile menu
-
 menu.addEventListener('click', () => {
-
     const isOpen = navigation.classList.toggle('open');
-
     menu.setAttribute('aria-expanded', String(isOpen));
-
 });
-
-
-// Close the menu using the Escape key
 
 document.addEventListener('keydown', event => {
-
     if (event.key === 'Escape' &&
         navigation.classList.contains('open')) {
-
         closeMenu();
-
         menu.focus();
-
     }
-
 });
-
-
-// Close the menu when a navigation link is clicked
 
 navigation.querySelectorAll('a').forEach(link => {
-
     link.addEventListener('click', closeMenu);
-
 });
+
+// Reset the menu when changing screen size
+
+const mobileScreen = window.matchMedia('(max-width: 800px)');
+
+mobileScreen.addEventListener('change', closeMenu);
 
 
 // =========================================
-// STEP 2: LIVE SERVICE SEARCH
+// STEPS 2–3: LIVE SEARCH, COUNTER AND RESET
 // =========================================
 
 const search = document.querySelector('#service-search');
-
 const services = document.querySelectorAll('.service');
-
 const serviceCount = document.querySelector('#service-count');
-
 const noServices = document.querySelector('#no-services');
-
 const clearSearch = document.querySelector('#clear-search');
 
 
-// Create the search function
+// Clean the search text
+
+function normaliseText(text) {
+    return text.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+
+// Filter matching services
 
 function filterServices() {
 
-    const query = search.value.trim().toLowerCase();
+    const query = normaliseText(search.value);
 
     let count = 0;
 
-
     services.forEach(service => {
 
-        const match = service.textContent
-            .toLowerCase()
+        const match = normaliseText(service.textContent)
             .includes(query);
 
         service.hidden = !match;
 
-        if (match) {
-
-            count++;
-
-        }
+        if (match) count++;
 
     });
 
-
-    serviceCount.textContent = `${count} service(s) found`;
+    serviceCount.textContent =
+        `${count} ${count === 1 ? 'service' : 'services'} found`;
 
     noServices.hidden = count !== 0;
 
 }
 
 
-// Search automatically when the user types
+// Reset search function
 
-search.addEventListener('input', filterServices);
-
-
-// =========================================
-// STEP 3: RESET SEARCH AND RESULTS COUNTER
-// =========================================
-
-clearSearch.addEventListener('click', () => {
+function resetSearch() {
 
     search.value = '';
 
     filterServices();
 
+}
+
+
+search.addEventListener('input', filterServices);
+
+clearSearch.addEventListener('click', () => {
+
+    resetSearch();
+
     search.focus();
 
 });
+
+
+// General service links display all services
+
+document.querySelectorAll('a[href="#services"]:not([data-search])')
+    .forEach(link => {
+
+        link.addEventListener('click', resetSearch);
+
+    });
 
 filterServices();
 
 
 // =========================================
-// STEP 4: TASK-FIRST DASHBOARD INTERACTIONS
+// STEP 4: TASK-FIRST DASHBOARD
 // =========================================
 
 const tasks = document.querySelectorAll('.task[data-search]');
-
 
 tasks.forEach(task => {
 
     task.addEventListener('click', () => {
 
-        const keyword = task.dataset.search;
-
-        search.value = keyword;
+        search.value = task.dataset.search;
 
         filterServices();
 
@@ -148,44 +138,34 @@ tasks.forEach(task => {
 
 
 // =========================================
-// STEP 5: EVENT AVAILABILITY FILTERING
+// STEP 5: EVENT AVAILABILITY FILTER
 // =========================================
 
 const availableOnly = document.querySelector('#available-only');
-
 const events = document.querySelectorAll('.event');
-
 const eventCount = document.querySelector('#event-count');
 
-
-// Create the event filtering function
 
 function filterEvents() {
 
     let count = 0;
 
-
     events.forEach(event => {
 
-        const isAvailable = event.dataset.available === 'true';
+        const isAvailable =
+            event.dataset.available === 'true';
 
-        event.hidden = availableOnly.checked && !isAvailable;
+        event.hidden =
+            availableOnly.checked && !isAvailable;
 
-        if (!event.hidden) {
-
-            count++;
-
-        }
+        if (!event.hidden) count++;
 
     });
 
-
-    eventCount.textContent = `${count} event(s) found`;
+    eventCount.textContent =
+        `${count} ${count === 1 ? 'event' : 'events'} found`;
 
 }
-
-
-// Filter events when the checkbox changes
 
 availableOnly.addEventListener('change', filterEvents);
 
@@ -193,19 +173,16 @@ filterEvents();
 
 
 // =========================================
-// STEP 6: EVENT SELECTION AND BOOKING
+// STEP 6: EVENT SELECTION
 // =========================================
 
 const booking = document.querySelector('#booking-form');
-
 const eventSelect = document.querySelector('#event');
-
 const eventDetails = document.querySelector('#event-details');
-
 const registerButtons = document.querySelectorAll('[data-event]');
 
 
-// Display the selected event details
+// Display selected event details
 
 function showDetails() {
 
@@ -216,66 +193,26 @@ function showDetails() {
 
 }
 
-
-// Automatically select an event
-
-registerButtons.forEach(button => {
-
-    button.addEventListener('click', () => {
-
-        const selectedEvent = button.dataset.event;
-
-        eventSelect.value = selectedEvent;
-
-        showDetails();
-
-    });
-
-});
-
-
-// Update the selected event details
-
 eventSelect.addEventListener('change', showDetails);
-
-
-// Clear event details after resetting the form
-
-booking.addEventListener('reset', () => {
-
-    setTimeout(showDetails, 0);
-
-});
 
 showDetails();
 
 
 // =========================================
-// STEP 7: BOOKING FORM VALIDATION
+// STEP 7: BOOKING VALIDATION
 // =========================================
 
-// Select booking input fields
-
 const fullName = document.querySelector('#full-name');
-
 const email = document.querySelector('#email');
 
-
-// Select error message elements
-
 const eventError = document.querySelector('#event-error');
-
 const nameError = document.querySelector('#name-error');
-
 const emailError = document.querySelector('#email-error');
-
-
-// Disable default browser validation messages
 
 booking.noValidate = true;
 
 
-// Create a reusable error function
+// Reusable error message function
 
 function showError(field, errorElement, message) {
 
@@ -291,105 +228,134 @@ function showError(field, errorElement, message) {
 }
 
 
-// Create the booking validation function
+// Check selected event
+
+function validEvent() {
+
+    const option = eventSelect.selectedOptions[0];
+
+    return Boolean(
+        eventSelect.value &&
+        option &&
+        !option.disabled
+    );
+
+}
+
+
+// Check full name
+
+function validName() {
+
+    return fullName.value.trim() !== '';
+
+}
+
+
+// Check email address
+
+function validEmail() {
+
+    return email.value.trim() !== '' &&
+        email.validity.valid;
+
+}
+
+
+// Validate the complete booking form
 
 function validateBooking() {
 
-    let isValid = true;
+    const checks = [
+
+        {
+            field: eventSelect,
+            error: eventError,
+            valid: validEvent(),
+            message: 'Please choose an available event.'
+        },
+
+        {
+            field: fullName,
+            error: nameError,
+            valid: validName(),
+            message: 'Please enter your full name.'
+        },
+
+        {
+            field: email,
+            error: emailError,
+            valid: validEmail(),
+            message: 'Please enter a valid email address.'
+        }
+
+    ];
 
     let firstInvalid = null;
 
 
-    // Validate the selected event
-
-    const selectedOption = eventSelect.selectedOptions[0];
-
-    if (!eventSelect.value ||
-        !selectedOption ||
-        selectedOption.disabled) {
+    checks.forEach(check => {
 
         showError(
-            eventSelect,
-            eventError,
-            'Please choose an available event.'
+            check.field,
+            check.error,
+            check.valid ? '' : check.message
         );
 
-        isValid = false;
+        if (!check.valid && !firstInvalid) {
 
-        firstInvalid = eventSelect;
+            firstInvalid = check.field;
 
-    } else {
+        }
+
+    });
+
+
+    // Focus on the first invalid field
+
+    if (firstInvalid) firstInvalid.focus();
+
+    return firstInvalid === null;
+
+}
+
+
+// Remove errors when fields are corrected
+
+eventSelect.addEventListener('change', () => {
+
+    if (validEvent()) {
 
         showError(eventSelect, eventError, '');
 
     }
 
+});
 
-    // Validate the full name
 
-    if (fullName.value.trim() === '') {
+fullName.addEventListener('input', () => {
 
-        showError(
-            fullName,
-            nameError,
-            'Please enter your full name.'
-        );
-
-        isValid = false;
-
-        if (!firstInvalid) {
-
-            firstInvalid = fullName;
-
-        }
-
-    } else {
+    if (validName()) {
 
         showError(fullName, nameError, '');
 
     }
 
+});
 
-    // Validate the email address
 
-    if (email.value.trim() === '' ||
-        !email.validity.valid) {
+email.addEventListener('input', () => {
 
-        showError(
-            email,
-            emailError,
-            'Please enter a valid email address.'
-        );
-
-        isValid = false;
-
-        if (!firstInvalid) {
-
-            firstInvalid = email;
-
-        }
-
-    } else {
+    if (validEmail()) {
 
         showError(email, emailError, '');
 
     }
 
-
-    // Focus on the first invalid field
-
-    if (firstInvalid) {
-
-        firstInvalid.focus();
-
-    }
-
-    return isValid;
-
-}
+});
 
 
-// Clear validation errors when the form is reset
+// Clear errors when the form is reset
 
 booking.addEventListener('reset', () => {
 
@@ -399,6 +365,8 @@ booking.addEventListener('reset', () => {
 
     showError(email, emailError, '');
 
+    setTimeout(showDetails, 0);
+
 });
 
 
@@ -407,84 +375,42 @@ booking.addEventListener('reset', () => {
 // =========================================
 
 const bookingPanel = document.querySelector('#booking-panel');
-
 const confirmation = document.querySelector('#confirmation');
-
 const confirmedEvent = document.querySelector('#confirmed-event');
 
 
-// Create registration confirmation function
-
-function confirmBooking() {
-
-    const selectedOption = eventSelect.selectedOptions[0];
-
-    const eventName = selectedOption.textContent.trim();
-
-    const details = selectedOption.dataset.details || '';
-
-
-    // Display the event information
-
-    confirmedEvent.textContent =
-        `${eventName} — ${details}`;
-
-
-    // Clear personal information
-
-    booking.reset();
-
-
-    // Hide the booking form
-
-    bookingPanel.hidden = true;
-
-
-    // Show the confirmation message
-
-    confirmation.hidden = false;
-
-
-    // Move keyboard focus to the confirmation
-
-    confirmation.focus();
-
-}
-
-
-// Handle booking form submission
-
-booking.addEventListener('submit', event => {
-
-    event.preventDefault();
-
-    if (!validateBooking()) {
-
-        return;
-
-    }
-
-    confirmBooking();
-
-});
-
-
-// Allow another registration
+// Reopen the booking form
 
 function openBooking() {
 
     confirmation.hidden = true;
+
+    confirmedEvent.textContent = '';
 
     bookingPanel.hidden = false;
 
 }
 
 
-// Reopen the booking form from Register buttons
+// Automatically select the event
 
 registerButtons.forEach(button => {
 
-    button.addEventListener('click', openBooking);
+    button.addEventListener('click', () => {
+
+        openBooking();
+
+        eventSelect.value = button.dataset.event;
+
+        showDetails();
+
+        if (validEvent()) {
+
+            showError(eventSelect, eventError, '');
+
+        }
+
+    });
 
 });
 
@@ -495,42 +421,90 @@ navigation.querySelector('a[href="#booking"]')
     .addEventListener('click', openBooking);
 
 
-// =========================================
-// STEP 9: CONTACT FORM FUNCTIONALITY
-// =========================================
+// Restore the form when returning to events
 
-// Select contact form elements
+confirmation.querySelector('a[href="#events"]')
+    .addEventListener('click', openBooking);
+
+
+// Confirm successful registration
+
+function confirmBooking() {
+
+    const selectedOption = eventSelect.selectedOptions[0];
+
+    const eventName = selectedOption.textContent.trim();
+
+    const details = selectedOption.dataset.details || '';
+
+
+    // Display event information
+
+    confirmedEvent.textContent =
+        `${eventName} — ${details}`;
+
+
+    // Clear personal information
+
+    booking.reset();
+
+
+    // Hide booking and display confirmation
+
+    bookingPanel.hidden = true;
+
+    confirmation.hidden = false;
+
+
+    // Move keyboard focus to confirmation
+
+    confirmation.focus();
+
+}
+
+
+// Handle booking submission
+
+booking.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    if (validateBooking()) {
+
+        confirmBooking();
+
+    }
+
+});
+
+
+// =========================================
+// STEP 9: CONTACT FORM
+// =========================================
 
 const contactForm = document.querySelector('#contact-form');
-
 const contactName = document.querySelector('#contact-name');
-
 const contactEmail = document.querySelector('#contact-email');
-
 const contactMessage = document.querySelector('#message');
-
 const contactStatus = document.querySelector('#contact-status');
-
-
-// Allow JavaScript to manage validation
 
 contactForm.noValidate = true;
 
+contactStatus.tabIndex = -1;
 
-// Create contact validation function
+
+// Validate contact form fields
 
 function validateContact() {
 
-    // Validate the name
-
     contactName.setCustomValidity(
-        contactName.value.trim() === ''
-        ? 'Please enter your full name.'
-        : ''
+        contactName.value.trim()
+        ? ''
+        : 'Please enter your full name.'
     );
 
 
-    // Validate the email address
+    // Check email
 
     contactEmail.setCustomValidity('');
 
@@ -544,16 +518,13 @@ function validateContact() {
     }
 
 
-    // Validate the message
+    // Check message
 
     contactMessage.setCustomValidity(
-        contactMessage.value.trim() === ''
-        ? 'Please enter your message.'
-        : ''
+        contactMessage.value.trim()
+        ? ''
+        : 'Please enter your message.'
     );
-
-
-    // Display validation messages
 
     return contactForm.reportValidity();
 
@@ -564,39 +535,29 @@ function validateContact() {
 
 contactForm.addEventListener('submit', event => {
 
-    // Prevent actual submission
-
     event.preventDefault();
-
-
-    // Hide previous confirmation
 
     contactStatus.hidden = true;
 
-
-    // Stop if validation fails
-
-    if (!validateContact()) {
-
-        return;
-
-    }
+    if (!validateContact()) return;
 
 
-    // Display a successful demonstration message
+    // Clear form fields
+
+    contactForm.reset();
+
+
+    // Display successful message
+
+    contactStatus.hidden = false;
 
     contactStatus.textContent =
         'Thank you! Your demonstration message was completed successfully. No information has been sent or stored.';
 
 
-    // Clear the input fields
+    // Move focus to confirmation
 
-    contactForm.reset();
-
-
-    // Show the confirmation message
-
-    contactStatus.hidden = false;
+    contactStatus.focus();
 
 });
 
@@ -615,3 +576,14 @@ contactForm.querySelectorAll('input, textarea')
         });
 
     });
+
+
+// =========================================
+// STEP 10: FINAL IMPROVEMENTS
+// =========================================
+
+// Final refinements are integrated above.
+// No backend, network submission or persistent storage is used.
+
+
+// END OF JAVASCRIPT
