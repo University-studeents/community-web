@@ -182,3 +182,69 @@ tasks.forEach(task => {
     });
 
 });
+
+
+// =========================================
+// STEP 5: EVENT AVAILABILITY FILTERING
+// =========================================
+
+// Select the event filter checkbox
+
+const availableOnly = document.querySelector('#available-only');
+
+
+// Select all event cards
+
+const events = document.querySelectorAll('.event');
+
+
+// Select the event counter
+
+const eventCount = document.querySelector('#event-count');
+
+
+// Create the event filtering function
+
+function filterEvents() {
+
+    let count = 0;
+
+
+    // Check every event card
+
+    events.forEach(event => {
+
+        const isAvailable = event.dataset.available === 'true';
+
+
+        // Hide fully booked events when checked
+
+        event.hidden = availableOnly.checked && !isAvailable;
+
+
+        // Count visible events
+
+        if (!event.hidden) {
+
+            count++;
+
+        }
+
+    });
+
+
+    // Display the number of visible events
+
+    eventCount.textContent = `${count} event(s) found`;
+
+}
+
+
+// Filter events when the checkbox changes
+
+availableOnly.addEventListener('change', filterEvents);
+
+
+// Display events when the page loads
+
+filterEvents();
