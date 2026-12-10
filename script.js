@@ -68,11 +68,22 @@ const search = document.querySelector('#service-search');
 const services = document.querySelectorAll('.service');
 
 
+// Select search feedback elements
+
+const serviceCount = document.querySelector('#service-count');
+
+const noServices = document.querySelector('#no-services');
+
+const clearSearch = document.querySelector('#clear-search');
+
+
 // Create the search function
 
 function filterServices() {
 
     const query = search.value.trim().toLowerCase();
+
+    let count = 0;
 
 
     // Check every service card
@@ -88,7 +99,26 @@ function filterServices() {
 
         service.hidden = !match;
 
+
+        // Count matching services
+
+        if (match) {
+
+            count++;
+
+        }
+
     });
+
+
+    // Display the number of matching services
+
+    serviceCount.textContent = `${count} service(s) found`;
+
+
+    // Display a message when no services match
+
+    noServices.hidden = count !== 0;
 
 }
 
@@ -98,6 +128,23 @@ function filterServices() {
 search.addEventListener('input', filterServices);
 
 
-// Display matching services when the page loads
+// =========================================
+// STEP 3: RESET SEARCH AND RESULTS COUNTER
+// =========================================
+
+// Reset the search box
+
+clearSearch.addEventListener('click', () => {
+
+    search.value = '';
+
+    filterServices();
+
+    search.focus();
+
+});
+
+
+// Display all matching services on page load
 
 filterServices();
