@@ -55,3 +55,49 @@ navigation.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', closeMenu);
 
 });
+
+
+// =========================================
+// STEP 2: LIVE SERVICE SEARCH
+// =========================================
+
+// Select the search input and service cards
+
+const search = document.querySelector('#service-search');
+
+const services = document.querySelectorAll('.service');
+
+
+// Create the search function
+
+function filterServices() {
+
+    const query = search.value.trim().toLowerCase();
+
+
+    // Check every service card
+
+    services.forEach(service => {
+
+        const match = service.textContent
+            .toLowerCase()
+            .includes(query);
+
+
+        // Hide services that do not match
+
+        service.hidden = !match;
+
+    });
+
+}
+
+
+// Search automatically when the user types
+
+search.addEventListener('input', filterServices);
+
+
+// Display matching services when the page loads
+
+filterServices();
