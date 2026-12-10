@@ -280,3 +280,22 @@ section {
     box-shadow: 4px 4px var(--ink);
     min-width: 0;
 }
+
+
+/* =========================
+   TASK-FIRST DASHBOARD
+========================== */
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.task:first-child, .task:hover {
+    background: var(--lime);
+}
