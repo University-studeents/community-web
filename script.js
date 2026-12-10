@@ -196,8 +196,6 @@ filterEvents();
 // STEP 6: EVENT SELECTION AND BOOKING
 // =========================================
 
-// Select booking elements
-
 const booking = document.querySelector('#booking-form');
 
 const eventSelect = document.querySelector('#event');
@@ -214,12 +212,12 @@ function showDetails() {
     const selectedOption = eventSelect.selectedOptions[0];
 
     eventDetails.textContent =
-        selectedOption.dataset.details || '';
+        selectedOption?.dataset.details || '';
 
 }
 
 
-// Select an event when Register is clicked
+// Automatically select an event
 
 registerButtons.forEach(button => {
 
@@ -236,12 +234,12 @@ registerButtons.forEach(button => {
 });
 
 
-// Update details when the dropdown selection changes
+// Update the selected event details
 
 eventSelect.addEventListener('change', showDetails);
 
 
-// Clear event details when the form is reset
+// Clear event details after resetting the form
 
 booking.addEventListener('reset', () => {
 
@@ -249,16 +247,176 @@ booking.addEventListener('reset', () => {
 
 });
 
+showDetails();
 
-// Prevent actual submission during development
+
+// =========================================
+// STEP 7: BOOKING FORM VALIDATION
+// =========================================
+
+// Select the booking input fields
+
+const fullName = document.querySelector('#full-name');
+
+const email = document.querySelector('#email');
+
+
+// Select the error message elements
+
+const eventError = document.querySelector('#event-error');
+
+const nameError = document.querySelector('#name-error');
+
+const emailError = document.querySelector('#email-error');
+
+
+// Disable default browser validation messages
+
+booking.noValidate = true;
+
+
+// Create a reusable error message function
+
+function showError(field, errorElement, message) {
+
+    errorElement.textContent = message;
+
+    errorElement.hidden = !message;
+
+    field.setAttribute(
+        'aria-invalid',
+        String(Boolean(message))
+    );
+
+}
+
+
+// Create the booking validation function
+
+function validateBooking() {
+
+    let isValid = true;
+
+    let firstInvalid = null;
+
+
+    // Validate the selected event
+
+    const selectedOption = eventSelect.selectedOptions[0];
+
+    if (!eventSelect.value ||
+        !selectedOption ||
+        selectedOption.disabled) {
+
+        showError(
+            eventSelect,
+            eventError,
+            'Please choose an available event.'
+        );
+
+        isValid = false;
+
+        firstInvalid = eventSelect;
+
+    } else {
+
+        showError(eventSelect, eventError, '');
+
+    }
+
+
+    // Validate the full name
+
+    if (fullName.value.trim() === '') {
+
+        showError(
+            fullName,
+            nameError,
+            'Please enter your full name.'
+        );
+
+        isValid = false;
+
+        if (!firstInvalid) {
+
+            firstInvalid = fullName;
+
+        }
+
+    } else {
+
+        showError(fullName, nameError, '');
+
+    }
+
+
+    // Validate the email address
+
+    if (email.value.trim() === '' ||
+        !email.validity.valid) {
+
+        showError(
+            email,
+            emailError,
+            'Please enter a valid email address.'
+        );
+
+        isValid = false;
+
+        if (!firstInvalid) {
+
+            firstInvalid = email;
+
+        }
+
+    } else {
+
+        showError(email, emailError, '');
+
+    }
+
+
+    // Move focus to the first invalid field
+
+    if (firstInvalid) {
+
+        firstInvalid.focus();
+
+    }
+
+
+    // Return the validation result
+
+    return isValid;
+
+}
+
+
+// Validate the form when submitted
 
 booking.addEventListener('submit', event => {
 
     event.preventDefault();
 
+    if (!validateBooking()) {
+
+        return;
+
+    }
+
+    // Registration confirmation will be added in Step 8.
+
 });
 
 
-// Display initial event details
+// Clear validation errors when the form is reset
 
-showDetails();
+booking.addEventListener('reset', () => {
+
+    showError(eventSelect, eventError, '');
+
+    showError(fullName, nameError, '');
+
+    showError(email, emailError, '');
+
+});
